@@ -1,0 +1,121 @@
+/* Worktape design tokens. Every size and colour lives here; tune freely.
+   Values come from the Figma file (see SPEC.md §2, §4, §5). Units: CSS px = macOS points. */
+
+@font-face {
+  font-family: 'Nunito Sans';
+  src: url('../../../assets/fonts/NunitoSans-Variable.ttf') format('truetype');
+  font-weight: 200 1000;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Nunito Sans';
+  src: url('../../../assets/fonts/NunitoSans-Italic-Variable.ttf') format('truetype');
+  font-weight: 200 1000;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'Telma';
+  src: url('../../../assets/fonts/Telma-Light.woff2') format('woff2');
+  font-weight: 300;
+}
+
+:root {
+  /* brand */
+  --c-orange: #ff4f1e;
+  --c-black: #0e0e0e;
+  --c-white: #fefefe;
+  --c-shell: #292929;
+  --c-glass: rgba(120, 120, 120, 0.6);
+  --c-muted: #9a9a9a;
+  --c-faint: #5a5a5a;
+  --c-danger: #ff4d4d;
+  --c-hover: #343434;
+
+  /* fonts */
+  --font-sans: 'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --font-script: 'Telma', 'Snell Roundhand', 'Apple Chancery', cursive;
+
+  /* window */
+  --win-pad: 8px; /* transparent margin around everything; keep in sync with SIZE.pad in main.js */
+
+  /* level 1: case */
+  --case-w: 132px;
+  --case-h: 80px;
+  --case-hover-scale: 1.25;
+  --case-hover-delay: 200ms;
+  --case-blur: 1.6px; /* blur on the tape behind the glass */
+  --case-glass-playing: rgba(120, 120, 120, 0.12); /* glass over the now-playing tape: clear, not frosted */
+  --eject-btn: 18px;
+
+  /* level 2: shelf */
+  --shelf-w: 236px;
+  --shelf-max-h: 640px;
+  --shelf-gap: 18px; /* between shelf and case */
+  --shelf-border: 2px;
+  --shelf-radius: 20px;
+  --shelf-pad-x: 22px;
+  --shelf-pad-top: 54px;
+  --shelf-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+  --shelf-tape-w: 191px;
+  --shelf-tape-h: 100px;
+  --shelf-tape-gap: 8px; /* above and below each divider: 100 + 8 + 1 + 7 = 116 pitch */
+  --shelf-divider: 1px;
+  --shelf-tape-lift: -3px;
+  --toolbar-btn: 36px;
+  --toolbar-gap: 14px;
+  --toolbar-pad-top: 24px;
+  --toolbar-pad-bottom: 24px;
+  --close-w: 32px;
+  --close-h: 30px;
+  --close-radius: 4px;
+  --close-top: 12px;
+  --close-right: 21px;
+
+  /* level 3: editor */
+  --draft-dot: 12px;
+  --editor-w: 720px;
+  --editor-h: 600px;
+  --editor-radius: 20px;
+  --editor-pad: 20px;
+  --editor-tape-w: 480px;
+  --editor-tab-h: 30px;
+  --row-h: 38px;
+  --field-h: 32px;
+  --field-radius: 8px;
+  --btn-h: 32px;
+  --btn-radius: 16px;
+  --swatch-ratio: 760 / 147; /* Figma strip ~5:1; the reel window stays ~16pt tall at the grid's width */
+  --swatch-cols: 4; /* 4 × 3 grid: bigger strips than 6 × 2, easier to read */
+  --swatch-gap: 16px;
+  --swatch-gap-y: 8px;
+
+  /* type */
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-lg: 16px;
+  --fs-title: 20px;
+
+  /* motion */
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 120ms;
+  --dur-med: 240ms;
+  --dur-slow: 360ms;
+  --dur-insert: 520ms; /* tape sliding into the case */
+  --dur-minimize: 380ms; /* editor flying into the case */
+  --stagger-in: 35ms; /* delay between tapes as the shelf opens */
+  --reel-idle: 2.4s; /* one reel turn while hovering a tape */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-med: 0ms;
+    --dur-slow: 0ms;
+    --case-hover-delay: 0ms;
+    --dur-insert: 0ms;
+    --dur-minimize: 1ms;
+    --stagger-in: 0ms;
+  }
+}

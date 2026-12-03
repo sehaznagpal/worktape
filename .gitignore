@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+.env*
+!.env.example
+.vercel
+.claude/
+
+# Telma's licence doesn't allow sharing the font file. See docs/DEVELOPMENT.md.
+assets/fonts/Telma*

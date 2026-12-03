@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <!-- App icon artwork: the case button on a macOS-style rounded square. Rendered by scripts/make-icon.js. -->
+  <link rel="stylesheet" href="../src/renderer/styles/tokens.css">
+  <link rel="stylesheet" href="../src/renderer/styles/app.css">
+  <style>
+    html, body { width: 1024px; height: 1024px; background: transparent; }
+    .squircle {
+      position: absolute;
+      left: 100px;
+      top: 100px;
+      width: 824px;
+      height: 824px;
+      border-radius: 185px;
+      background: radial-gradient(120% 100% at 50% 0%, #2a2a2a 0%, var(--c-black) 60%);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), inset 0 0 0 6px var(--c-orange);
+    }
+    .case {
+      position: absolute;
+      zoom: 5.3;
+      left: calc((512px - 66px * 5.3) / 5.3);
+      top: calc((512px - 40px * 5.3) / 5.3);
+      right: auto;
+      bottom: auto;
+      transform: none;
+      box-shadow: none;
+      transition: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="squircle"></div>
+  <div class="case">
+    <div class="case-tape" id="case-tape"></div>
+    <div class="case-glass"></div>
+    <div class="case-band">WORKTAPE</div>
+    <div class="case-sticker">
+      <span class="case-sticker-text">access your files with one click</span>
+      <svg class="case-barcode" id="case-barcode" viewBox="0 0 23 11.7" aria-hidden="true"></svg>
+    </div>
+  </div>
+  <script type="module">
+    import { shelfTapeSvg } from '../src/renderer/tape.js';
+    const tape = { id: 'icon', name: 'Design mode', preset: 'bloom', items: [{ id: 'x' }] };
+    document.getElementById('case-tape').innerHTML = shelfTapeSvg(tape, 0);
+    const bars = [1.38, 2.27, 3.15, 3.74, 4.63, 5.52, 6.11, 6.64, 7.52, 8.05, 8.94, 9.47, 10, 10.89, 11.77, 12.36, 13.25, 14.14, 14.67, 15.55, 16.44, 16.97, 17.56, 18.45, 19.33, 20.22, 21.1, 21.69, 22.58, 23.46];
+    const widths = [0.59, 0.59, 0.295, 0.59, 0.59, 0.295, 0.236, 0.59, 0.236, 0.59, 0.236, 0.236, 0.59, 0.59, 0.295, 0.59, 0.59, 0.236, 0.59, 0.59, 0.236, 0.295, 0.59, 0.59, 0.59, 0.59, 0.295, 0.59, 0.59, 0.236];
+    document.getElementById('case-barcode').innerHTML = bars
+      .map((x, i) => `<rect x="${(x - 1.38).toFixed(2)}" y="0" width="${widths[i]}" height="11.6" fill="#0E0E0E"/>`)
+      .join('');
+    await document.fonts.ready;
+    window.iconReady = true;
+  </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'none'"
+    />
+    <title>Worktape</title>
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="styles/app.css" />
+  </head>
+  <body>
+    <div id="root" class="is-case">
+      <section id="shelf" class="shelf panel" data-hit aria-label="Shelf">
+        <button class="close-btn" id="shelf-close" aria-label="Close shelf"></button>
+        <div class="shelf-list" id="shelf-list"></div>
+        <div class="shelf-toolbar" id="shelf-toolbar"></div>
+      </section>
+
+      <section id="eject" class="eject-panel panel" data-hit aria-label="Eject tape" role="dialog"></section>
+
+      <div
+        id="case"
+        class="case"
+        data-hit
+        role="button"
+        tabindex="0"
+        aria-label="Worktape. Click to open the shelf, double-click to replay the last tape."
+      >
+        <div class="case-tape" id="case-tape"></div>
+        <div class="case-glass"></div>
+        <div class="case-band">WORKTAPE</div>
+        <div class="case-sticker">
+          <span class="case-sticker-text">access your files with one click</span>
+          <span class="case-time" id="case-time" aria-live="off"
+            ><b id="case-time-left"></b><small id="case-time-side"></small
+          ></span>
+          <svg class="case-barcode" id="case-barcode" viewBox="0 0 23 11.7" aria-hidden="true"></svg>
+        </div>
+        <div class="case-controls">
+          <button class="case-ctl" id="case-pause" aria-label="Pause timer"></button>
+          <button class="case-ctl" id="case-stop" aria-label="Stop timer"></button>
+          <button class="case-ctl case-eject" id="case-eject" aria-label="Eject tape"></button>
+        </div>
+      </div>
+      <span class="draft-dot" aria-label="Unsaved tape in the editor" title="Unsaved tape in the editor"></span>
+    </div>
+    <div id="layer"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
